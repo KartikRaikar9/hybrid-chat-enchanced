@@ -1,6 +1,13 @@
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
+const bytesToHex = (buffer) => {
+  const bytes = new Uint8Array(buffer);
+  return Array.from(bytes)
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+};
+
 const pemToArrayBuffer = (pem) => {
   const base64 = pem
     .replace(/-----BEGIN[^-]+-----/g, "")
@@ -65,11 +72,22 @@ export const importPrivateKey = async (privateKeyPem) => {
   );
 };
 
-export const encryptMessageHybrid = async (plainText, receiverPublicKeyPem) => {
+export const fingerprintText = async (text) => {
+  const data = textEncoder.encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return bytesToHex(digest);
+};
+
+export const encryptMessageHybrid = async (
+  plainText,
+  receiverPublicKeyPem,
+  { aesMode = 256 } = {}
+) => {
+  const keyLength = Number(aesMode);
   const aesKey = await crypto.subtle.generateKey(
     {
       name: "AES-GCM",
-      length: 256,
+      length: keyLength,
     },
     true,
     ["encrypt", "decrypt"]
@@ -100,11 +118,21 @@ export const encryptMessageHybrid = async (plainText, receiverPublicKeyPem) => {
     rawAesKey
   );
 
+  const sessionKeyFingerprint = await fingerprintText(arrayBufferToBase64(rawAesKey));
+
   return {
     encryptedMessage: arrayBufferToBase64(cipherBytes.buffer),
     encryptedAesKey: arrayBufferToBase64(encryptedAesKey),
     iv: arrayBufferToBase64(iv.buffer),
     authTag: arrayBufferToBase64(tagBytes.buffer),
+    metadata: {
+      aesMode: keyLength,
+      sessionKey: arrayBufferToBase64(rawAesKey),
+      sessionKeyFingerprint,
+      receiverKeyFingerprint: await fingerprintText(receiverPublicKeyPem),
+      plaintextSize: plainText.length,
+      ciphertextSize: cipherBytes.byteLength,
+    },
   };
 };
 

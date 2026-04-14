@@ -18,8 +18,64 @@
 
       <section class="chat-panel">
         <header class="chat-header">
-          <h2 id="chat-with">Select a user</h2>
+          <div>
+            <h2 id="chat-with">Select a user</h2>
+            <p id="chat-status-line" class="status-line">Waiting for key exchange.</p>
+          </div>
+          <div class="score-card">
+            <div class="score-card__header">
+              <span>Security Score</span>
+              <strong id="security-score-value">0</strong>
+            </div>
+            <div class="score-meter">
+              <span id="security-score-fill" class="score-meter__fill"></span>
+            </div>
+            <small id="security-score-label">Select a chat to calculate your score.</small>
+          </div>
         </header>
+
+        <section class="control-strip">
+          <label class="mode-control" for="encryption-mode">
+            Encryption Mode
+            <select id="encryption-mode">
+              <option value="128">AES-128</option>
+              <option value="192">AES-192</option>
+              <option value="256" selected>AES-256</option>
+            </select>
+          </label>
+          <div class="mode-note">AES key size changes the visualized security level.</div>
+        </section>
+
+        <section class="insight-grid">
+          <article class="insight-card">
+            <div class="insight-card__head">
+              <h3>Encryption Visualization Panel</h3>
+              <span id="encryption-status-badge" class="badge">Idle</span>
+            </div>
+            <div class="visual-stack">
+              <div>
+                <span class="label">Plaintext</span>
+                <pre id="visual-plaintext" class="visual-block">Type a message to see the flow.</pre>
+              </div>
+              <div>
+                <span class="label">AES Ciphertext</span>
+                <pre id="visual-ciphertext" class="visual-block visual-block--accent">No ciphertext yet.</pre>
+              </div>
+              <div>
+                <span class="label">RSA Encrypted AES Key</span>
+                <pre id="visual-encrypted-key" class="visual-block">No wrapped key yet.</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="insight-card">
+            <div class="insight-card__head">
+              <h3>Live Cryptography Dashboard</h3>
+              <span class="badge badge--soft">Realtime</span>
+            </div>
+            <div id="crypto-dashboard" class="dashboard"></div>
+          </article>
+        </section>
 
         <section id="messages" class="messages"></section>
 

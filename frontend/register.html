@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Secure Chat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card">
+        <h2>Create Account</h2>
+        <form id="register-form" class="auth-form">
+          <label>
+            Username
+            <input type="text" id="username" required minlength="3" />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required minlength="6" />
+          </label>
+          <button class="btn" type="submit">Register</button>
+        </form>
+        <p class="auth-link">Already registered? <a href="./login.html">Login</a></p>
+        <p id="status" class="status"></p>
+      </section>
+    </main>
+    <script type="module" src="./js/auth.js"></script>
+  </body>
+</html>

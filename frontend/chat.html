@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Chat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="chat-shell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h2>Users</h2>
+          <button id="logout" class="btn btn-outline">Logout</button>
+        </div>
+        <ul id="user-list" class="user-list"></ul>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <h2 id="chat-with">Select a user</h2>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <form id="message-form" class="message-form">
+          <input id="message-input" type="text" placeholder="Type secure message..." required />
+          <button class="btn" type="submit">Send</button>
+        </form>
+
+        <p id="chat-status" class="status"></p>
+      </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script type="module" src="./js/chat.js"></script>
+  </body>
+</html>

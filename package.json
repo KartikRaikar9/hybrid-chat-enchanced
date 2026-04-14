@@ -1,0 +1,15 @@
+{
+  "name": "securechatapp",
+  "version": "1.0.0",
+  "description": "A complete client-server secure chat application with:\r - User registration/login\r - RSA key pair generation per user\r - Public key exchange\r - AES per-message encryption\r - RSA encryption of AES keys\r - Real-time encrypted chat using Socket.IO\r - MongoDB persistence for users, public keys, and encrypted messages",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mongoose": "^9.4.1"
+  }
+}

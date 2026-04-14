@@ -8,6 +8,10 @@ A complete client-server secure chat application with:
 - RSA encryption of AES keys
 - Real-time encrypted chat using Socket.IO
 - MongoDB persistence for users, public keys, and encrypted messages
+- Encryption Visualization Panel (plaintext -> AES ciphertext -> RSA-wrapped AES key)
+- Live Cryptography Dashboard (key fingerprints, key snippets, encryption/decryption timings)
+- Selectable AES mode demo (AES-128 / AES-192 / AES-256)
+- Security Score indicator based on encryption mode and key-exchange state
 
 ## Project Structure
 
@@ -70,6 +74,30 @@ SecureChatApp
 10. Receiver decrypts AES key using private RSA key.
 11. Receiver decrypts message using decrypted AES key.
 
+## Enhanced Demo Features
+
+### 1) Encryption Visualization Panel
+- Shows plaintext entered by the sender.
+- Shows generated AES ciphertext in real time.
+- Shows RSA-encrypted AES key (wrapped session key).
+
+### 2) Live Cryptography Dashboard
+- Displays fingerprints for local and peer keys.
+- Shows key-exchange status and session key fingerprint.
+- Displays plaintext size, ciphertext size, encryption time, and decryption time.
+
+### 3) Selectable Encryption Modes
+- Users can choose AES key length for demo and analysis:
+    - `AES-128`
+    - `AES-192`
+    - `AES-256`
+
+### 4) Security Score Indicator
+- Visual score meter updates based on:
+    - selected AES strength
+    - active key exchange
+    - session key generation state
+
 ## Database Collections
 
 - `Users`: account data and encrypted private key bundle
@@ -97,7 +125,7 @@ npm install
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/secure-chat-db
 JWT_SECRET=replace_with_strong_secret
-FRONTEND_ORIGIN=http://127.0.0.1:5500
+FRONTEND_ORIGIN=http://127.0.0.1:5500,http://localhost:5500
 ```
 
 4. Run backend:
@@ -107,6 +135,18 @@ npm run dev
 ```
 
 Backend runs at `http://localhost:5000`.
+
+### Optional: Seed default demo users
+
+From `SecureChatApp/backend`:
+
+```bash
+npm run seed:defaults
+```
+
+Default seeded credentials:
+- `alice` / `Alice@123`
+- `bob` / `Bob@123`
 
 ## Frontend Setup
 
@@ -124,6 +164,9 @@ Or run any static server from `frontend` folder.
 2. Login in two separate browser sessions (normal + incognito).
 3. Select user in sidebar and send messages.
 4. Messages are transmitted and stored only in encrypted form on server/database.
+5. In chat UI, change encryption mode (`AES-128/192/256`) and send messages.
+6. Observe the encryption visualization panel and live dashboard updates.
+7. Watch security score adjust when mode and key-exchange context change.
 
 ## API Endpoints
 
@@ -137,5 +180,7 @@ Or run any static server from `frontend` folder.
 - Passwords are hashed with bcrypt.
 - Private RSA keys are encrypted at rest using AES-GCM with PBKDF2 derived key.
 - Chat payloads use hybrid encryption with RSA-OAEP + AES-256-GCM.
+- Message confidentiality and integrity are provided by AES-GCM for payload encryption.
+- The dashboard and visualization are educational features; never expose full private keys in production UIs.
 - Use HTTPS in production and rotate JWT secret.
 - Add rate limiting and stronger audit logging for production deployments.
